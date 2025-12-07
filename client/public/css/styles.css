@@ -1,0 +1,33 @@
+body, html{
+    padding: 0;
+    margin: 0;
+
+}
+body{
+   background-color: white;
+}
+
+maincontainer{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;  /* Ensure parent takes full viewport height for vertical centering */
+   
+}
+welcome{
+    border: 2px solid pink;
+    border-radius: 16px;
+    background-color: pink;
+    padding: 20em 24em;
+    box-shadow: 10px 5px 5px rgba(7, 1, 1, 0.217);
+
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+}
+.left-grid{
+ 
+}
+.right-grid{
+    background-color:white;
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>ClassCompass - Select Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Earthy Pink Palette */
+            --bg-light: #F4E4E4;       
+            --bg-dark: #D8A7A7;        
+            --primary: #BC6C6C;        
+            --accent: #8FBC8F; /* Sage Green */
+            --dark: #4A2C2C;   /* Dark Brown */
+            --white: #FFFFFF;
+            --pixel-size: 4px;
+            
+            /* Campus Colors (Muted Retro Versions) */
+            --baruch-blue: #6C8CBC;
+            --hunter-gold: #D4BC6C;
+            --ccny-purple: #9B6CBC;
+            --bk-maroon: #BC6C6C;
+            --queens-teal: #6CBCBC;
+            --jj-navy: #566573;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'VT323', monospace; 
+            background-color: var(--bg-light);
+            color: var(--dark);
+            background-image: radial-gradient(var(--bg-dark) 1px, transparent 1px);
+            background-size: 20px 20px; 
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        
+        /* The requested Slide Up & In Animation */
+        @keyframes slideUpCard {
+            0% { 
+                opacity: 0; 
+                transform: translateY(60px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 40%, 100% { transform: scale(0.5); }
+            25%, 60% { transform: scale(0.55); }
+        }
+
+        /* --- UI COMPONENTS --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px; background: var(--bg-dark);
+            border-bottom: 4px solid var(--dark);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo {
+            font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--dark);
+            text-decoration: none; display: flex; align-items: center;
+            font-family: 'Press Start 2P', cursive; letter-spacing: -2px;
+        }
+
+        .pixel-heart {
+            width: 10px; height: 10px; display: inline-block;
+            background: transparent;
+            box-shadow: 
+                20px 10px 0 0 var(--primary), 40px 10px 0 0 var(--primary), 
+                10px 20px 0 0 var(--primary), 30px 20px 0 0 var(--primary), 50px 20px 0 0 var(--primary), 
+                10px 30px 0 0 var(--primary), 30px 30px 0 0 var(--primary), 50px 30px 0 0 var(--primary), 
+                20px 40px 0 0 var(--primary), 40px 40px 0 0 var(--primary), 30px 50px 0 0 var(--primary);
+            position: relative; margin-right: 30px; margin-bottom: 25px;
+            transform: scale(0.5); transform-origin: top left;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideUpCard 0.5s ease-out;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--dark);
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 0 rgba(255,255,255,0.5);
+        }
+
+        p { font-size: 1.5rem; opacity: 0.8; }
+
+        /* --- GRID LAYOUT --- */
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* --- CAMPUS CARD --- */
+        .campus-card {
+            background: var(--white);
+            border: 4px solid var(--dark);
+            position: relative;
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            /* Hide initially for animation */
+            opacity: 0;
+            animation: slideUpCard 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        /* Hover Effect */
+        .campus-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 8px 8px 0 var(--dark);
+        }
+
+        /* Staggered Animation Delays */
+        .campus-card:nth-child(1) { animation-delay: 0.1s; }
+        .campus-card:nth-child(2) { animation-delay: 0.2s; }
+        .campus-card:nth-child(3) { animation-delay: 0.3s; }
+        .campus-card:nth-child(4) { animation-delay: 0.4s; }
+        .campus-card:nth-child(5) { animation-delay: 0.5s; }
+        .campus-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Card Image Area (CSS Art Placeholder) */
+        .card-image {
+            height: 150px;
+            background-color: #eee;
+            border-bottom: 4px solid var(--dark);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Generic Pixel Building (CSS Box Shadow Art) */
+        .pixel-building {
+            width: 10px; height: 10px;
+            background: transparent;
+            box-shadow: 
+                /* Main Body */
+                -20px 0 var(--dark), -10px 0 var(--dark), 0 0 var(--dark), 10px 0 var(--dark), 20px 0 var(--dark),
+                -20px -10px var(--dark), -10px -10px #fff, 0 -10px var(--dark), 10px -10px #fff, 20px -10px var(--dark),
+                -20px -20px var(--dark), -10px -20px var(--dark), 0 -20px var(--dark), 10px -20px var(--dark), 20px -20px var(--dark),
+                -20px -30px var(--dark), -10px -30px #fff, 0 -30px var(--dark), 10px -30px #fff, 20px -30px var(--dark),
+                -10px -40px var(--dark), 0 -40px var(--dark), 10px -40px var(--dark);
+            transform: scale(3);
+            margin-bottom: 30px; /* Push up from bottom */
+            opacity: 0.8;
+        }
+
+        /* Card Content */
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .campus-name {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .campus-loc {
+            font-size: 1rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .btn-enter {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--dark);
+            color: var(--white);
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border: none;
+            font-family: 'VT323';
+            text-transform: uppercase;
+        }
+
+        /* --- SPECIFIC CAMPUS STYLES --- */
+        /* Baruch (Blue) */
+        .baruch .card-image { background: var(--baruch-blue); }
+        .baruch .pixel-building { color: #fff; } /* Windows color */
+
+        /* Hunter (Gold) */
+        .hunter .card-image { background: var(--hunter-gold); }
+        
+        /* CCNY (Purple) */
+        .ccny .card-image { background: var(--ccny-purple); }
+        .ccny .pixel-building { 
+            /* Modify shape slightly via shadow override? simpler to keep same shape but different context */
+            filter: brightness(0.8);
+        }
+
+        /* Brooklyn (Maroon) */
+        .brooklyn .card-image { background: var(--bk-maroon); }
+
+        /* Queens (Teal) */
+        .queens .card-image { background: var(--queens-teal); }
+
+        /* John Jay (Navy) */
+        .johnjay .card-image { background: var(--jj-navy); }
+
+
+        /* --- FOOTER --- */
+        .site-footer {
+            background-color: var(--dark); color: var(--bg-light);
+            padding: 15px 20px; border-top: 4px solid #3a2222;
+            margin-top: auto; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <div class="pixel-heart"></div>
+            ClassCompass
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <div class="page-header">
+            <h1>SELECT CAMPUS</h1>
+            <p>Where are you studying today?</p>
+        </div>
+
+        <div class="campus-grid">
+            
+            <!-- Baruch -->
+            <a href="#" class="campus-card baruch">
+                <div class="card-image">
+                    <div class="pixel-building"></div>
+                </div>
+                <div class="card-body">
+                    <div class="campus-name">BARUCH<br>COLLEGE</div>
+                    <div class="campus-loc">Manhattan / 24th St</div>
+                    <span class="btn-enter">ENTER DB ></span>
+                </div>
+            </a>
+
+            <!-- Hunter -->
+            <a href="#" class="campus-card hunter">
+                <div class="card-image">
+                    <div class="pixel-building"></div>
+                </div>
+                <div class="card-body">
+                    <div class="campus-name">HUNTER<br>COLLEGE</div>
+                    <div class="campus-loc">Manhattan / 68th St</div>
+                    <span class="btn-enter">ENTER DB ></span>
+                </div>
+            </a>
+
+            <!-- CCNY -->
+            <a href="#" class="campus-card ccny">
+                <div class="card-image">
+                    <div class="pixel-building"></div>
+                </div>
+                <div class="card-body">
+                    <div class="campus-name">CITY<br>COLLEGE</div>
+                    <div class="campus-loc">Harlem / 138th St</div>
+                    <span class="btn-enter">ENTER DB ></span>
+                </div>
+            </a>
+
+            <!-- Brooklyn -->
+            <a href="#" class="campus-card brooklyn">
+                <div class="card-image">
+                    <div class="pixel-building"></div>
+                </div>
+                <div class="card-body">
+                    <div class="campus-name">BROOKLYN<br>COLLEGE</div>
+                    <div class="campus-loc">Midwood, BK</div>
+                    <span class="btn-enter">ENTER DB ></span>
+                </div>
+            </a>
+
+            <!-- Queens -->
+            <a href="#" class="campus-card queens">
+                <div class="card-image">
+                    <div class="pixel-building"></div>
+                </div>
+                <div class="card-body">
+                    <div class="campus-name">QUEENS<br>COLLEGE</div>
+                    <div class="campus-loc">Flushing, QNS</div>
+                    <span class="btn-enter">ENTER DB ></span>
+                </div>
+            </a>
+
+            <!-- John Jay -->
+            <a href="#" class="campus-card johnjay">
+                <div class="card-image">
+                    <div class="pixel-building"></div>
+                </div>
+                <div class="card-body">
+                    <div class="campus-name">JOHN JAY<br>JUSTICE</div>
+                    <div class="campus-loc">Manhattan / 59th St</div>
+                    <span class="btn-enter">ENTER DB ></span>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <span style="font-family:'Press Start 2P'; font-size:0.6rem;">© 2023 ClassCompass</span>
+    </footer>
+
+</body>
+</html>
